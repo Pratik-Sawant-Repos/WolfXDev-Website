@@ -1,0 +1,54 @@
+.marqueeContainer {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  white-space: nowrap;
+  padding: var(--spacing-4) 0;
+  /* Add subtle fading edges for a premium feel */
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marqueeTrack {
+  display: flex;
+  gap: var(--spacing-6);
+  width: max-content;
+}
+
+.marqueeItem {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Animations */
+@keyframes scroll-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - (var(--spacing-6) / 2))); }
+}
+
+@keyframes scroll-right {
+  from { transform: translateX(calc(-50% - (var(--spacing-6) / 2))); }
+  to { transform: translateX(0); }
+}
+
+/* Directions */
+.dir-left {
+  animation: scroll-left linear infinite;
+}
+
+.dir-right {
+  animation: scroll-right linear infinite;
+}
+
+/* Speeds */
+.speed-slow { animation-duration: 60s; }
+.speed-normal { animation-duration: 40s; }
+.speed-fast { animation-duration: 25s; }
+
+/* Pause on hover (optional premium feature) */
+.marqueeContainer:hover .marqueeTrack {
+  animation-play-state: paused;
+}
